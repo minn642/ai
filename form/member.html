@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 페이지</title>
+</head>
+<body>
+    <style>
+        .wrap{
+            background-color: rgb(82, 127, 141);
+        }
+        .member{
+            list-style: none;
+            padding: 0;
+        }
+        .label_title{
+            font-size: 12px;
+        }
+        
+        .member>li:nth-child(even){
+            padding-bottom: 10px;
+            /* border: 1px solid red; */
+            /* left: 10px; */
+        }
+         .member>li:nth-child(even)>input
+         {
+            height: 30px;
+           /* border: 1px solid red; */
+         }
+         .member>li:nth-child(2){
+            position: relative;
+           
+         }
+         .member>li:nth-child(2)>input[type="button"]{
+            position: absolute; /*위치 고정*/
+            right: 410px;
+            top: 3px;
+            width: 100px;
+            background-color: rgb(51, 51, 136);
+            color: white;
+            border-radius: 5px;
+            /* border: 1px solid red; */
+         }
+         .member{
+            /* border: 1px solid red; */
+            width: 100%;
+         }
+         .member>li{
+            /* border: 1px solid red; */
+            width: 100%;
+
+
+        }
+        .member>li>input {
+            width: 40%;
+        }
+        .member>li:nth-child(15)>input[type="button"]{
+            /* right: 410px;
+            top: 3px;
+            width: 100px; */
+            left: 10px;
+            background-color: rgb(51, 51, 136);
+            color: white;
+            border-radius: 5px;
+        }
+        .member>li:nth-child(14)>input[type="number"]{
+            width: 80px;
+        }
+    </style>
+    <form action="login_proc.html" method="post">
+    <div class="wrap">
+        <h3>회원가입</h3>
+        <p>회원이 되어 다양한 혜택을 경험해보세요.</p>
+        <p>
+            <ul class="member">
+                <li class="label_title">아이디</li>
+                <li>
+                    <input type="text" name="id" id="id" placeholder="아이디 입력(6~20자)">
+                    <input type="button" value="중복확인">
+                </li>
+                <li class="label_title">비밀번호</li>
+                <li>
+                    <input type="password" name="password" id="password" placeholder="비밀번호 입력(문자, 숫자, 특수문자 포함 8~20자)">
+                </li>
+                <li class="label_title">비밀번호 확인</li>
+                <li>
+                    <input type="text" name="text" id="text" placeholder="비밀번호 재입력">
+                </li>
+                <li class="label_title">이름</li>
+                <li>
+                    <input type="text" name="text" id="text" placeholder="이름을 입력해주세요">
+                </li>
+                <li class="label_title">전화번호</li>
+                <li>
+                    <input type="text" name="text" id="text" placeholder="휴대폰 번호 입력 ('-'제외 11자리입력)">
+                </li>
+                <li class="label_title">이메일 주소이름</li>
+                <li>
+                    <input type="email" name="email" id="email" placeholder="이메일 주소"> @
+                    <input type="text" name="text" id="text" placeholder="naver.com">
+                </li>
+                <li class="label_title">생년월일</li>
+                <li>
+                    <input type="number" name="number" id="number" placeholder="년도">
+                    <input type="number" name="number" id="number" placeholder="월">
+                    <input type="number" name="number" id="number" placeholder="일">
+                </li>
+                <li>
+                    <input type="button" name="button" id="button" value="가입하기"> 
+                    <input type="button" name="button" id="button" value="가입취소">
+                </li>
+
+            </ul>
+        </p>
+    </div>
+    </form>
+    
+</body>
+</html>

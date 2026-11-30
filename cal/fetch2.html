@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fetch2</title>
+</head>
+<body>
+    <script>
+        fetch("/myintro")
+        .then(response => response.json())
+        .then(data => {
+            console.log(data);
+            data.intro = new Function(`return (${data.intro})`)();
+            console.log(data);
+            //함수실행
+            console.log(data.intro.call(data));
+            console.log(data.intro());
+        })
+    </script>
+    
+</body>
+</html> 

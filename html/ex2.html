@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리 학교를 소개합니다^^</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .header{
+            justify-content: space-between;
+            list-style: none;
+            padding: 10px;
+            background-color: rgb(4, 6, 102);
+            color: white;
+            
+        }
+        body{
+            margin: 0;
+        }
+        .header div{
+            display: flex;
+            justify-content: space-between;
+            display: flex;
+            align-items: center; /*아래의 태그를 세로 중앙 정렬*/
+            justify-content: center; /*아래의 태그를 가로 중앙 정렬*/
+            /* list-style: none;
+            padding: 0;
+            background-color: rgb(4, 6, 102);
+            color: white; */
+        }
+        .ul logo{ 
+            gap: 10px;
+            list-style: none;
+            padding: 0;
+            gap: 10; 
+            /* border: 1px solid red; */
+            justify-self: right;
+        }
+        *{
+            border: 1px solid red;
+        }
+        /* font 관련 속성은 상속이 일어남 하지만? <a>태그는 별도 처리*/
+
+        /* .header nav{
+            display: flex;
+            padding: 20px;
+        } */
+        .header ul{
+            /* display: flex; */
+            padding: 30px;
+            gap: 30px;
+            border-radius: 10%;
+            list-style: none;
+            display: flex;
+        }
+        .div > li{
+            padding: 12px 8px; 
+        }
+        .li {
+            justify-self: left;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="div">
+            <li><i class="fa-brands fa-accusoft"></i>MYONGJI</li>
+            <ul class="ul">
+            <li>회사소개</li>
+            <li>사업안내</li>
+            <li>예약안내</li>
+            <li>갤러리</li>
+            <li>게시판</li>
+        </ul>
+            <ul class="logo">
+                <li><i class="fa-solid fa-envelope"></i></li>
+                <li><i class="fa-solid fa-camera"></i></li>
+                <li><i class="fa-solid fa-user-plus"></i></li>
+            </ul>
+        </div>
+
+    </header>
+    
+</body>
+</html>

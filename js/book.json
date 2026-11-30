@@ -1,0 +1,15 @@
+{
+    "title":"자바프로그래밍 기초",
+    "author":["경민","켱민"],
+    "price":200000,
+    "print":function(){
+        console.log(title);
+    },
+    
+    "addbook":{
+    "title":"자바프로그래밍 기초",
+    "author":["경민","켱민"],
+    "price":3000,
+    }
+
+}

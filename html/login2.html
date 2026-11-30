@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <style>
+        body{
+            /* width: fit-content; */
+            width: 50%;
+            margin: 0 auto;
+        }
+        #wrap{
+            background-color: rgb(234, 233, 240);
+            border-radius: 10px;
+            width: 100%;
+            padding-top: 20px; /*글자 내리기*/
+            padding-left: 10px;
+        }
+        #wrap>h3{color: blueviolet;}
+        .loginbox{
+            list-style: none; /*점 빼기*/
+            padding: 0;
+        }
+        .loginbox>li:nth-child(1)>input{
+            width: 93%;
+            height: 30px;
+            background-color: rgb(208, 207, 214);
+            border-radius: 5px;
+        }
+        .loginbox input[type="password"]{
+            width: 93%;
+            height: 30px;
+            background-color: rgb(208, 207, 214);
+            border-radius: 5px;
+        }
+        .loginbox>li{
+            padding-bottom: 10px;
+        }
+        .loginbox input[type="submit"]{
+            width: 98%;
+            height: 30px;
+            background-color: blueviolet;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+
+    <form action="login_proc.html" method="post">
+    <div id="wrap">
+        <h3>Login</h3>
+        <p>
+            <ul class="loginbox">
+                <li><input type="email" name="email" id="email" placeholder="Email"></li>
+                <li><input type="password" name="password" id="password" placeholder="password"></li>
+                <li>
+                    <input type="checkbox" name="idsave" id="idsave">아이디 저장하기
+                    <span><a href="member.html">회원가입</a></span>
+                </li>
+                <li><input type="submit" value="Login"></li>
+            </ul>
+        </p>
+    </div>
+    </form>
+</body>
+</html>

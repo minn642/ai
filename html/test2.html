@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>계산기 버튼 만들기</title>
+    <style>
+        /* input[type="button"] 대신 button 태그에 스타일 적용 */
+        button {
+            border: 5px solid rgb(245, 133, 211);
+            width: 60px;
+            height: 60px;
+            font-size: 25px;
+            color: black;
+            margin: 5px;
+            padding: 0px;
+            background-color: rgb(231, 145, 220);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body id="body">
+    <!-- 스크립트로 버튼을 동적 생성하므로 HTML 내부는 비워둡니다. -->
+</body>
+<script>
+    let body = document.getElementById("body");
+
+    let numbers = [
+        "7", "8", "9", "/",
+        "4", "5", "6", "*",
+        "1", "2", "3", "-",
+        "C", "0", "=", "+"
+    ];
+
+    // 반복문을 돌며 버튼 생성 및 body에 추가
+    for (let i = 0; i < numbers.length; i++) {
+        let btn = document.createElement("button");
+        btn.innerText = numbers[i]; // 버튼 텍스트 설정
+        body.appendChild(btn);      // body에 버튼 추가
+    }
+</script>
+</html>

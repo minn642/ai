@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id="body">
+    <script>
+    let body=document.getElementById("body")
+    let button=document.createElement("button")
+    button.innerText="1"  //버튼 속성에 값을 1입력
+    body.appendChild(button)
+
+    //이벤트 처리
+    button.addEventListener( 
+        "mouseover", function(){ 
+            //alert("버튼을 눌렀네요.");
+        button.style.backgroundColor="skyblue"}
+    );
+    button.addEventListener( 
+        "mouseout", function(){ 
+            //alert("버튼을 눌렀네요.");
+        button.style.backgroundColor="#ffffff"}
+    );
+    </script>
+</body>
+</html>

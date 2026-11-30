@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="index.js" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Latest compiled JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <title>index.html</title>
+    <style>
+        header,footer{
+            height: 100px;
+            background-color: navy;
+            color: wheat;
+        }
+        main{
+            height: 500px;
+            background-color: white;
+            color: rgb(0, 0, 0);
+        }
+        header ul{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: space-around;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li>홈</li>
+                <li>로그인</li>
+                <li>회원가입</li>
+                <li>게시판</li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main">여기에는 네비게이션을 클릭할 화면 위치</main>
+       
+    <footer>홈페이지 정보</footer>
+    <script>
+        // //querySelector는 아이디,클래스,태그를 선택할 수 있지만 처음 태그만 선택된다.
+        // li=document.querySelector("header li");
+        // console.log(li);
+
+        //querySelector은 한개 이상의 모든 태그를 배열로 리턴하는 함수
+        const lis=document.querySelectorAll("header li");
+        console.log(lis);
+        lis.forEach(element => {
+            console.log(element.textContent)
+        });
+
+        //이벤트 등록
+        lis.forEach(element => {
+            element.addEventListener("click",function(e){
+                console.log(element.textContent);
+                //console.log(e.target.textContent);
+
+                //내가 할 사항(
+                // li를 클릭할때 
+                // -> textContent확인 
+                // -> textContent값에대한 페이지를 변수에 저장(홈이면 page="main.html")
+                // -> ajax통신이용하여 page변수의 내용을 요청하고
+                // -> responseText결과값을 main태그의 공간에 해당값을 삽입)
+                // const main = document.getElementById("main"), main.innerHTML=xhttp.responseText;
+                // 추후 확인사항: bootstrap cdn 라이브러리를 index.html
+                page="";
+
+                if (element.textContent=="홈"){
+                    page="main.html";
+                }else if(element.textContent=="로그인"){
+                    page="login.html";
+                }else if(element.textContent=="회원가입"){
+                    page="/form/member.html";
+                }else if(element.textContent=="게시판"){
+                    page="border.html";
+                }
+
+                //ajax 이용하기
+                const xhttp= new XMLHttpRequest();
+                xhttp.open("get","/js/"+page);
+                xhttp.send();
+
+                xhttp.onreadystatechange=function(){
+                    //수신했을때 처리
+                    const main = document.getElementById("main");
+                    main.innerHTML=xhttp.responseText;
+                    //document.getElementById("main").innnerHTML=xhttp.responseText;
+                }
+
+            });
+        });
+    </script>
+    
+</body>
+</html>

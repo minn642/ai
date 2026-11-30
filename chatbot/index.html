@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>삐리릿</title>
+    <style>
+                body {
+                    font-family: Arial;
+                    background: #f1f5f9;
+                    padding: 40px;
+                }
+
+                .container {
+                    max-width: 700px;
+                    margin: auto;
+                    background: white;
+                    padding: 30px;
+                    border-radius: 15px;
+                }
+
+                input {
+                    width: 75%;
+                    padding: 12px;
+                }
+
+                button {
+                    padding: 12px 20px;
+                    background: #2563eb;
+                    color: white;
+                    border: none;
+                    cursor: pointer;
+                }
+
+                #answer {
+                    margin-top: 25px;
+                    padding: 20px;
+                    background: #f8fafc;
+                    white-space: pre-wrap;
+                    line-height: 1.7;
+                    min-height: 100px;
+                }
+            </style>
+</head>
+<body>
+    <div class="container">
+            <!-- <h2>🤖 스트리밍 AI 챗봇</h2> -->
+            <h2>
+            <img src="./sisa">            
+            스트리밍 AI 챗봇
+            </h2>
+            <input id="question" placeholder="예: 반복문에 대해 알려줘">
+            <button onclick="sendQuestion()">질문하기</button>
+            <div id="answer">답변이 여기에 표시됩니다.</div>
+    </div>
+    <script>
+
+        question=document.getElementById("question")
+        //question=document.getElementById("answer")
+        answer = document.getElementById("answer")
+        //함수안에서 await을 사용하면 해당 함수 앞에서 async를 붙여줘야함
+        async function sendQuestion(){
+            ques = question.value;
+                
+            //헤더에 content-type은 보내려는 데이터 형식을 지정해줘야함(j-son->application/json)
+            const response = await fetch("/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({question: ques})
+            });
+            data=await response.json();
+            text = await response.text();
+            console.log(text);
+            answer.textContent=text //answer.innerHTML, answer.innerText와 같은 속성
+
+        }
+        /*async function sendQuestion(){
+            ques = question.value;
+            const response = await fetch(`/chat?question=${ques}`, {
+                method: "GET"
+            });
+            text = await response.text();
+            console.log(text);
+
+        }*/
+         /*async function sendQuestion(){
+            const response = await fetch("/chat", {
+                method: "POST"
+            });
+            //console.log(response);
+            //console.log(response.text()) //promise 처리됨
+            text = await response.text();
+            console.log(text);
+
+        }*/
+    </script>
+</body>
+</html>

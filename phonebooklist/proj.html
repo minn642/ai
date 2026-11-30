@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실습</title>
+    <style>
+        .header {
+            background-color: navy;
+            color: white;
+            padding: 12px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .search {
+            padding: 8px 12px;
+            background-color: #f2f2f2;
+            display: flex;
+        }
+        .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+        }
+        .pic > img {
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid black;
+        }
+        .content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 80%;
+            padding-left: 10px;
+        }
+        .content > span {
+            margin-bottom: 6px;
+        }
+        .arrow {
+            width: 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .search > input {
+            width: 100%;
+            padding: 8px 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        } /*search칸 길이 맞추기*/
+    </style>
+</head>
+<body>
+    <div>
+        <div class="header">Contacts</div>
+        <div class="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="search">
+        </div>
+        <div id="address"></div>
+    </div>
+
+    <script>
+        const xhttp = new XMLHttpRequest();
+        xhttp.open("GET", "/phonebooklist/proj.json");
+        xhttp.send();
+
+        xhttp.onload = function () {
+            if (xhttp.status !== 200) {
+                console.error("JSON 로드 실패:", xhttp.status);
+                return;
+            }
+
+            const obj = JSON.parse(xhttp.responseText);
+            const addressEl = document.querySelector("#address");
+            addressEl.innerHTML = "";
+
+            for (let i = 0; i < obj.length; i++) {
+                const name = obj[i].name;
+                const tel = obj[i].tel;
+                const imgSrc = obj[i].img;
+
+                const pb = `
+                    <div class="wrap">
+                        <div class="pic">
+                            <img src="${imgSrc}" alt="${name} 사진" width="100" height="100">
+                        </div>
+                        <div class="content">
+                            <span>${name}</span>
+                            <span>${tel}</span>
+                        </div>
+                        <div class="arrow"><span>&gt;</span></div>
+                    </div>
+                    <hr>
+                `;
+                addressEl.innerHTML += pb;
+            }
+        };
+    </script>
+</body>
+</html>

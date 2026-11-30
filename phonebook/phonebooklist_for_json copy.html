@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 
+        frame을 생각하라.
+        줄바꿈이 있는 태그(span2개를 div를 묶어라)
+        한라인에 몇개의 조각으로 이루어져 있는지 확인하라
+        display의 flex, juntify-content(세로정렬), flex-direction(column), align-item(가로정렬)        
+        */
+        
+        /* * { border:1px solid red} */
+        .wrap{
+            display: flex;
+            justify-content: space-between;
+        }
+        .pic>img{
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .content{
+            display: flex;
+            flex-direction: column;
+        }
+        /* 너비를 맞춰야하는 문제 */
+        .pic{width:auto}
+        .content{width: 80%;}
+        .arrow{width:5%}
+
+        /* 
+        이름과전화번호 태그를 세로 중앙정렬 
+        direction이 컬럼일 때 자동으로 세로 중앙정렬
+        */
+        .content{
+            justify-content: center; 
+        }
+        /* 화살표 태그를 세로 가로 중앙정렬 */
+        .arrow{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        /* 기타설정 : 마진, 패딩을 이용한 간격조절 */
+        .content{
+            padding-left: 10px;
+        }
+        .content > span{
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <script>
+    xhttp=new XMLHttpRequest( );
+    xhttp.open("get","/phonebook/phonebook.json");
+    xhttp.send( );
+    xhttp.onload=function( ){
+	data=xhttp.responseText; //수신데이터(json)
+    console.log(data);
+	//수신데이터를 객체로 변경
+	obj=JSON.parse(data);
+    console.log(obj)
+}
+        var names=["홍길동","김길동","김민수","이순신","오영심"];
+        var tels=["010-2342-2343","010-2341-2342","010-2345-2351","010-3923-4921","010-9542-2345"];
+    
+    const body=document.querySelector("body");
+    //pb문자열 5번 반복
+    for (let i=0;i<obj.length;i++){
+        let name=obj["name"];
+        let tel=obj[i]["tel"];
+        console.log(name,tel);
+
+        let pb=`<div class="wrap">
+                <div class="pic"><img src="https://i.namu.wiki/i/Lb7eKtk4XxDx_iQyGhkNaWvIjxuf7Sru1ok3d3F8XON6nZKgf5hqo2rfL2GPH-jVNjouxR7qkRJha84kRU1tyA.webp" alt="사진" width="100px" height="100px"></div>
+                <div class="content"><span>${name}</span><span>${tel}$</span></div>
+                <div class="arrow"><span>&gt</span></div>
+                </div>`
+        body.innerHTML+=pb+"<hr>";
+    }
+
+    </script>
+</body>
+</html>

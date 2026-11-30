@@ -1,0 +1,313 @@
+/* 1. 전체 기본 여백 제거 (- 기호를 * 로 올바르게 수정) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+    height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: gray;
+    font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul, li {
+    list-style: none;
+}
+
+/* 헤더 설정 (메뉴가 찌그러지거나 세로로 꺾이지 않도록 수정) */
+header {
+    background-color: #333333;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    height: 70px;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+/* 왼쪽 로고 영역 */
+.logo {
+    cursor: pointer;
+}
+
+.logo a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.logo i {
+    font-size: 26px;
+    color: #3498db;
+}
+
+/* 가운데 메인 메뉴 영역 */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu li a {
+    display: block;
+    padding: 10px 15px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    border-radius: 8px;
+    white-space: nowrap; /* 메뉴 글씨가 세로로 꺾이는 현상 방지 */
+}
+
+.menu li a:hover {
+    background-color: #ffffff;
+    color: #333333;
+    font-weight: bold;
+}
+
+/* 오른쪽 아이콘 리스트 영역 */
+.icon-list {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.icon-list a {
+    padding: 8px;
+    transition: color 0.2s ease;
+}
+
+.icon-list a:hover {
+    color: #3498db;
+}
+
+.mobile-btn {
+    display: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* 반응형 처리 */
+@media screen and (max-width: 900px) {
+    header {
+        padding: 0 20px;
+    }
+    .menu {
+        display: none;
+    }
+    .icon-list {
+        display: none;
+    }
+    .mobile-btn {
+        display: block;
+    }
+}
+
+/* main 설정 (찌그러짐 방지를 위해 width를 넉넉하게 조정) */
+.main {
+    background-color: aquamarine;
+    flex: 1;
+    width: 700px;           /* 가로 폭을 고정값으로 설정 */
+    max-width: 90%;         /* 모바일 화면에서는 줄어들도록 */
+    min-height: 500px;      /* 세로 최소 높이 고정 (내용이 적어도 상하 틀 유지) */
+    margin: 20px auto;
+    padding: 30px;
+    position: relative;
+    box-sizing: border-box;
+}
+/* ==========================================
+   [추가] 메인 박스(.main) 안으로 들어오는 폼 크기 고정
+   ========================================== */
+.main #wrap {
+    width: 100% !important;
+    background-color: transparent !important; /* 배경 충돌 방지 */
+    padding: 0 !important;
+}
+
+.main .loginbox,
+.main .member {
+    width: 100% !important;
+}
+
+.main .member > li > input {
+    width: 100% !important; /* 입력창들이 메인 박스 안에서 가로로 꽉 차게 정렬 */
+}
+
+.main .member > li:nth-child(2) > input[type="button"] {
+    right: 0px; /* 중복확인 버튼 위치 밀림 방지 */
+}
+
+/* footer 설정 */
+.footer {
+    color: white;
+    background: rgb(5, 5, 75);
+    text-align: center;
+    font-size: 12px;
+    padding: 20px 0;
+}
+
+.footer > p:nth-child(1) {
+    margin-top: 0;
+}
+
+/* 로그인 페이지 설정 (#wrap 등) */
+#wrap {
+    background-color: rgba(104, 101, 101, 0.5);
+    border-radius: 10px;
+    width: 100%;
+    padding-top: 10px;
+    padding-left: 10px;
+}
+
+.main_loginwrap{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(50%);
+}
+
+#wrap > h3 {
+    color: rgba(234, 59, 234, 1);
+}
+
+.loginbox {
+    list-style: none;
+    padding: 0;
+}
+
+.loginbox > li:nth-child(1) > input {
+    width: 93%;
+    height: 30px;
+    background-color: gainsboro;
+    border-radius: 5px;
+}
+
+.loginbox input[type="password"] {
+    width: 93%;
+    height: 30px;
+    background-color: gainsboro;
+    border-radius: 5px;
+}
+
+.loginbox > li {
+    padding-bottom: 10px;
+}
+
+.loginbox input[type="submit"] {
+    width: 95%;
+    height: 30px;
+    background-color: rgba(120, 9, 120,0.5);
+    border-radius: 5px;
+    color: white;
+}
+
+/* 회원가입 설정 */
+.wrap{
+    background-color: rgb(82, 127, 141);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.member{
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+.label_title{
+    font-size: 12px;
+}
+        
+.member > li:nth-child(even){
+    padding-bottom: 10px;
+}
+
+.member > li:nth-child(even) > input {
+    height: 30px;
+}
+
+.member > li:nth-child(2){
+    position: relative;
+}
+
+.member > li:nth-child(2) > input[type="button"]{
+    position: absolute; /*위치 고정*/
+    right: 10px;
+    top: 0;
+    width: 100px;
+    height: 30px;
+    background-color: rgb(51, 51, 136);
+    color: white;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+.member > li {
+    width: 100%;
+}
+
+.member > li > input {
+    width: 70%;
+}
+
+.member > li:nth-child(14) > input[type="number"]{
+    width: 80px;
+}
+
+
+/* ==========================================
+   [추가] 회원가입 모달(팝업) 관련 스타일
+   ========================================== */
+.modal-overlay {
+    display: none; /* 평소에는 숨겨둠 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* 뒷배경 어둡게 */
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    width: 500px;
+    max-width: 90%;
+    max-height: 90vh;
+    overflow-y: auto; /* 내용이 많으면 스크롤 생성 */
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+}

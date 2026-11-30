@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mycal</title>
+    <link rel="icon" href="https://image.fmkorea.com/files/attach/new5/20261028/10493574291_33854530_1f691ea81df9320da9d0a6446a07d1b0.png.webp">
+</head>
+<body>
+    <h1>나의 계산기</h1>
+    <div>결과:<span id = "display"></span></div>
+    <div>
+        <input type="number" id ="su" placeholder="첫 번째 숫자" value="0"> 
+        <input type="button" value ="+" onclick="calculate('+')">
+        <input type="button" value ="-" onclick="calculate('-')">
+        <input type="button" value ="*" onclick="calculate('*')">
+        <input type="button" value ="/" onclick="calculate('/')">
+        <input type="button" value ="clear" onclick="calculate('clear')"> //cal..에서 정보가 전달되어 id가 필요없음
+    </div>
+    <script>
+        display = document.getElementById("display");
+        su = document.getElementById("su");
+        var sum = 0; //sum은 result값과 같다.
+        function calculate(op){
+            b = su.value;
+            if(op=='clear'){
+                sum=0;
+                display.innerText=sum;
+                su.value="";
+                return;
+            }
+            //3개의 파라메다를 얻었움. url을 이용하여 데이터를 전달함(fetch)
+            //console.log(`/calculate?a=${sum}&b=${b}&op=` + encodeURIComponent(op))
+            fetch(`/calculate?a=${sum}&b=${b}&op=` + encodeURIComponent(op))
+            .then(response=>response.json())
+            .then((obj)=>{
+                console.log(obj);
+                //합계값을 변수에 저장하고 화면에 표시
+                sum=obj.result;
+                display.innerText=sum;
+
+            })
+        }
+    </script>
+</body>
+</html>

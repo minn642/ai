@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>파이썬 웹 계산기</title>
+
+<style>
+    body {
+        text-align: center;
+        font-family: Arial;
+    }
+
+    .calculator {
+        width: 280px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #eeeeee;
+        border-radius: 10px;
+    }
+
+    #display {
+        width: 95%;
+        height: 50px;
+        font-size: 25px;
+        text-align: right;
+        margin-bottom: 10px;
+    }
+
+    button {
+        width: 60px;
+        height: 55px;
+        margin: 3px;
+        font-size: 20px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>파이썬 웹 계산기</h2>
+
+<div class="calculator">
+
+    <input type="text" id="display" value="0" readonly>
+
+    <div id="buttons"></div>
+
+</div>
+
+<script>
+
+// -------------------------
+// 버튼 생성
+// -------------------------
+
+let numbers = [
+    "7", "8", "9", "/",
+    "4", "5", "6", "*",
+    "1", "2", "3", "-",
+    "C", "0", "=", "+"
+];
+
+let buttonArea = document.getElementById("buttons");
+
+// 반복문으로 버튼 생성
+for (let i = 0; i < numbers.length; i++) {
+
+    let btn = document.createElement("button");
+
+    btn.innerText = numbers[i];
+
+    btn.onclick = function() {
+        press(numbers[i]);
+    };
+
+    buttonArea.appendChild(btn);
+}
+
+// -------------------------
+// 계산기 변수
+// -------------------------
+
+let first = 0;
+let operator = "";
+let newNumber = true;
+
+let display = document.getElementById("display");
+
+// -------------------------
+// 버튼 처리 함수
+// -------------------------
+
+function press(value) {
+
+    // 숫자 처리
+    if ("0123456789".includes(value)) {
+
+        if (newNumber) {
+            display.value = value;
+            newNumber = false;
+        }
+        else {
+            display.value += value;
+        }
+    }
+
+    // 초기화
+    else if (value == "C") {
+
+        display.value = "0";
+        first = 0;
+        operator = "";
+        newNumber = true;
+    }
+
+    // 연산자 처리
+    else if ("+-*/".includes(value)) {
+
+        first = Number(display.value);
+        operator = value;
+        newNumber = true;
+    }
+
+    // 계산 처리
+    else if (value == "=") {
+
+        let second = Number(display.value);
+
+        // 파이썬 서버에 계산 요청
+        fetch(
+            "/calculate?a=" + first +
+            "&b=" + second +
+            "&op=" + encodeURIComponent(operator)
+        )
+        .then(response => response.json())
+        .then(data => {
+
+            display.value = data.result;
+
+            newNumber = true;
+        });
+    }
+}
+
+</script>
+
+</body>
+</html>
